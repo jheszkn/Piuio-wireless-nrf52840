@@ -4,9 +4,7 @@ Puente inalámbrico de ultra baja latencia para cabinas/pads de **Pump It Up (PI
 
 > **Latencia aérea:** ~`0.25 – 0.4 ms` (canal RF `80` / `2480 MHz`, escaneo del pad a **5000 Hz** con anti-rebote de `500 µs` y *failsafe* a `500 ms`).
 
-<!-- Espacio para añadir tus imágenes en docs/images/ -->
-<!-- ![Arquitectura del sistema](docs/images/arquitectura.png) -->
-<!-- ![Montaje Pad y LEDs](docs/images/montaje_pad.jpg) -->
+![Portada PIUIO Wireless nRF52840](docs/images/portada.jpg)
 
 ---
 
@@ -17,6 +15,8 @@ Este proyecto parte de la idea, el mapeo de pines y la compatibilidad USB del ec
 - **piuio-pico (48productions):** [github.com/48productions/piuio-pico](https://github.com/48productions/piuio-pico)
 
 Todo el firmware en C/Zephyr de este repositorio ha sido escrito desde cero para **nRF52840**, manteniendo el mismo protocolo USB de compatibilidad (`VID 0x0547 : PID 0x1002`) para funcionar sin cambios con `piuio.ko` y `ptapi-io-piuio`.
+
+Desarrollado y asistido con **Antigravity CLI** y **Gemini 4 Hydrogen**.
 
 ---
 
@@ -30,6 +30,8 @@ Todo el firmware en C/Zephyr de este repositorio ha sido escrito desde cero para
    - **Emisor (`pad_emisor`):** 10 flechas (`1P + 2P`), botones **`Service` (`10`)** y **`Test` (`16`)**, y tira **WS2812B de 16 LEDs** (`10` flechas + `6` Neón) en `TX/1`.
    - **Receptor (`picofx_usb_receptor`):** entradas de cabina (`Service`, `Test`, `Coin`, `Clear`), salidas GPIO 3.3V (`Bass`, `Halo L1/L2/R1/R2`) y tira **WS2812B de 12 LEDs** de Neón/Bass en `TX/1` con cambio automático a colores aleatorios (morado, cian, naranja, rosa, rojo).
 5. **Fase 4 — Firmware alternativo de respaldo (`respaldo/sin_leds/`):** variante compilada solo para botones (sin driver SPI/WS2812B).
+
+![Arquitectura inalámbrica ESB 2 Mbps](docs/images/esquema.jpg)
 
 ---
 
@@ -54,6 +56,8 @@ Elige la versión que mejor se adapte a tu montaje:
 ---
 
 ## Resumen rápido de pines
+
+![Esquema de pines Pro Micro nRF52840](docs/images/pines.jpg)
 
 ### Emisor (`pad_emisor`)
 - **1P (`INPUT_PULLUP` a `GND`):** `2` (UL), `3` (UR), `4` (CN), `5` (DL), `6` (DR)
