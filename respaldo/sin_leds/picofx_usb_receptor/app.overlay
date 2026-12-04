@@ -1,0 +1,19 @@
+&qspi {
+	status = "disabled";
+};
+
+&i2c0 {
+	status = "disabled";
+};
+
+&spi1 {
+	status = "disabled";
+};
+
+&uart0 {
+	status = "disabled";
+};
+
+&cdc_acm_uart0 {
+	status = "disabled";
+};
